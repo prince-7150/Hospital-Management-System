@@ -1,0 +1,14 @@
+.div{
+    height: 400px;
+    width: 500px;
+    background-color: gray;
+
+
+}
+body{
+    background-color: bisque;
+    display: flex;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Welcome Admin , Take Your Control !</h1>
+
+    {% with messages=get_flashed_messages()%}
+        {% if messages %}
+            <ul>
+                {% for message in messages %}
+                    <li>{{message}}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+    {% endwith %}
+    <div>
+        <form action="{{url_for('search_docpat')}}" method="post">
+            Search For Patients or Doctors: 
+            <select name="categories" id="categories">
+                <option value="doctor">Doctor</option>
+                <option value="patient">Patient</option>
+            </select>
+            <input type="search" placeholder="search" name="query">
+            <button>Search</button>
+        </form>
+    </div>
+    <div>
+        <div>Total Number of Doctors = {{doctor_count}}</div>
+        <div>Total Number of Patient = {{patient_count}}</div>
+        <div>Total Number of Appointment = {{appointment_count}}</div>
+    </div>
+    <a href="/add_doctor" method="post">
+        <button>Add Doctor</button>
+    </a>
+    <a href="/add_patient" method="post">
+        <button>Add Patient</button>
+    </a>
+
+    <a href="{{url_for('admin_login')}}" >
+        <button>Logout</button>
+    </a>
+    
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Edit Doctor Details</h1>
+    <form action="{{url_for('edit_doctor',argid=doctor.id)}}" method="post">
+        <label>
+            email: <input type="email" placeholder="email" name="email" value="{{doctor.email}}" required>
+        </label>
+        <label>
+            password: <input type="password" placeholder="password" name="password" value="{{doctor.password}}">
+        </label>
+        <label>
+            full_name: <input type="text" placeholder="full name" name="full_name" value="{{doctor.full_name}}">
+        </label>
+        <label>
+            phone: <input type="text" placeholder="phone no" name="phone" value="{{doctor.phone}}">
+        </label>
+         
+        <label>
+            department: <input type="text" placeholder="department" name="department" value="{{doctor.department}}">
+        </label>
+
+        <button>Update</button>
+    </form>
+    
+</body>
+</html>

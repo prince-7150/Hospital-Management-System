@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>fill this detail for signup !</h1>
+    <form action="{{url_for('patient_signup')}}" method="post">
+        <label>
+            email:
+            <input type="email" placeholder="email" name="email" required>
+         </label>
+
+         <label  >
+            password:
+            <input type="password" placeholder="password" name="password" required>
+         </label>
+
+         <label  >
+            disease:
+            <input type="text" placeholder="disesase" name="disease" >
+
+         </label>
+         <label  >
+            phone:
+            <input type="text" placeholder="MobileNo" name="phone">
+
+         </label>
+         <label  >
+            dob:
+            <input type="date" placeholder="dob" name="dob">
+
+         </label>
+         <label  >
+            gender:
+            <input type="text" placeholder="gender" name="gender" >
+
+         </label>
+         <label  >
+            fullname:
+            <input type="text" placeholder="fullname" name="fullname" >
+
+         </label>
+
+         <button>submit</button>
+
+    </form>
+     
+    
+</body>
+</html>

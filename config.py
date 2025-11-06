@@ -1,2 +1,5 @@
-SECRET_KEY= "you can't see me"
+SECRET_KEY= "you_can't_see_me"
+SQLALCHEMY_DATABASE_URI='sqlite:///bootcamp.db'
+
+
 

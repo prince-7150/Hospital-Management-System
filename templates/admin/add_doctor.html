@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    {% with messages=get_flashed_messages()%}
+        {% if messages %}
+            <ul>
+                {% for message in messages %}
+                    <li>{{message}}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+    {% endwith %}
+    <h1>Add Doctor</h1> 
+    <form action="/add_doctor" method="POST">
+        <label>
+            doctor_name: <input type="text" placeholder="full name" name="name">
+        </label>
+
+        <label>
+            password: <input type="password" placeholder="password" name="password">
+        </label>
+        <label>
+            email: <input type="email" placeholder="email" name="email">
+        </label>
+        <label>
+            phone: <input type="text" placeholder="mobile no" name="phone">
+        </label>
+        <label>
+            specialization: <input type="text" placeholder="specialization" name="specialization">
+        </label>
+
+        <button>Add</button>
+        
+    </form>
+    
+    
+</body>
+</html>
