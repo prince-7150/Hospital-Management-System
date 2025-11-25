@@ -19,6 +19,16 @@
     <h1>Patient Dashboard</h1>
     <h1>hii {{name}} , this is Your dashboard!</h1>
 
+    
+    <!-- patient can search for doctor by name or specialization -->
+
+    <form action="{{url_for('search_doctor')}}" method="post">
+        <label>
+            <input type="text" placeholder="Search by name or specialization" name="query">
+        </label>
+        <button>Search</button>
+    </form>
+
     <h2>Depatments</h2>
     {% if departments %}
     <ul>
@@ -27,10 +37,36 @@
         {% endfor %}
     </ul>
     {% endif %}
+
+    <h2>Active  Doctors List</h2>
+    {%if doctors %}
+    <ul>
+        {% for doctor in doctors %}
+            <li>
+                 <a href="{{url_for('doctor_profile',argid=doctor.id)}}">{{doctor.full_name}}</a>-{{doctor.department}}<a href="{{url_for('check_availability',doctor_id=doctor.id)}}">
+                <button>Check Availability</button></a>
+            </li>
+        {% endfor %}
+
+    </ul>
+    {% endif %}
+
+    <h2>All Upcoming Appointments</h2>
+    {% if appointments %}
+    <ul>
+        {% for appointment in appointments %}
+        <li>Your appoinntment with {{appointment.doctor.full_name}} on {{appointment.appointment_date}} in {{appointment.appointment_time}}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+
+
+
         
     <form action="{{url_for('edit_patient')}}" method="get">
         <button>Edit Profile</button>
     </form>
-    
+    <a href="{{url_for('patient_history',patient_id=session['patient_id'])}} ">Treatment History</a>
 </body>
 </html>

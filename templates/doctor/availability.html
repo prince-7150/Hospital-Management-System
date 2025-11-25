@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Available slots for upcoming 7 days</h2>
+    <table border="1">
+       <tr>
+           <th>Dates</th>
+           <th>slot1- 9am to 12 pm</th>
+           <th>slot2- 1 pm to 4 pm</th>
+           <th>slot3- 5 pm to 8 pm</th>
+       </tr>
+   {% for day in next_7days %}
+   {% set day_str=day.strftime('%Y-%m-%d') %}
+   <tr>
+       <th>{{day.strftime('%d %b %Y')}}</th>
+       {% for slot in ['slot1','slot2','slot3'] %}
+           <th>
+            {% set available = availability_status.get((day_str, slot), True) %}
+            {% if not available %}
+              <button disabled>Unavailable</button>
+
+
+
+               {% elif day_str in booked_slots and slot in booked_slots[day_str] %}
+               <button disabled>Booked</button>
+
+               <form action="{{url_for('cancel_appointment',doctor_id=doctor.id,date=day_str,time=slot)}}" method="post">
+                   <button>Cancel</button>
+               </form>
+            
+           {% else %}
+            
+               <form action="{{url_for('appointment',doctor_id=doctor.id,date=day_str,slot=slot)}}" method="post">
+                   <button>book</button>
+               </form>
+           </th>
+       {% endif %}
+   {% endfor %}
+   </tr>
+
+   
+
+
+        
+   {% endfor %}
+       
+    </table>
+    <br><br>
+
+</body>
+</html>

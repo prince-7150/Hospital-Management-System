@@ -34,6 +34,16 @@
         <div>Total Number of Patient = {{patient_count}}</div>
         <div>Total Number of Appointment = {{appointment_count}}</div>
     </div>
+
+    <div>
+        <h2>All upcoming and past Appointments</h2>
+        <ul>
+            {% for appointment in appointments %}
+            <li>the patient {{appointment.patient.full_name}} is appoint to the doctor {{appointment.doctor.full_name}} on {{appointment.appointment_date}} in  {{appointment.appointment_time}}</li>
+            {% endfor %}
+        </ul>
+
+    </div>
     <a href="/add_doctor" method="post">
         <button>Add Doctor</button>
     </a>

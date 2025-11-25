@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard</title>
+</head>
+<body>
+    {% with messages=get_flashed_messages(with_categories=True)%}
+        {% if messages %}
+        <ul>
+            {% for message in messages %}
+                <li>{{message}}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    {% endwith %}
+
+    <h1>Doctor Dashboard</h1>
+    <h1>hii {{name}} , this is Your dashboard!</h1>
+
+     
+
+    <h2>All Upcoming Appointments in this week</h2>
+
+    {% if appointments %}
+
+
+    <table border="1">
+        <tr>
+            <th>Patient_Name</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+            <th>Action</th>
+            <th>Add Precriptions and Diagnosis</th>
+        </tr>
+        
+
+        {% for appointment in appointments %}
+        
+        <tr>
+            <td>{{appointment.patient.full_name}}</td>
+            <td>{{appointment.appointment_date}}</td>
+            <td>{{appointment.appointment_time}}</td>
+            <td>{{appointment.status}}</td>
+            <td>
+                {% if appointment.status=='completed' %}
+                    <p>You have marked it completed</p>
+
+                {% else %}
+                    <form action="{{url_for('mark_as_completed',appointment_id=appointment.id)}}" method="post">
+                        <label>
+                            Mark As Completed
+                            <input type="checkbox">
+                        </label>
+                        <button>Submit</button>
+                    </form>
+
+                {% endif %}
+            </td>
+            <td>
+                <form action="{{url_for('pd_update',patient_id=appointment.patient.id,doctor_id=appointment.doctor.id,appointment_id=appointment.id)}}" method="post">
+                    <label>
+                        Prescription: <input type="text" name="prescription">
+                    </label>
+                    Diagnosis: <input type="text" name="diagnosis">
+                    <br><br>
+                    <button>Update</button>
+                </form>
+            </td>
+        </tr>
+
+
+        {% endfor %}
+
+
+    </table>
+
+    {% endif %}
+
+
+     
+
+    <h2>Patient assigned to You in this week</h2>
+    {% if unique_name %}
+    <ul>
+        {% for name in unique_name %}
+        <li>{{name}}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+
+    <h2>All past appointments and treatments</h2>
+    <ul>
+    {% for treatment in treatments %}
+    <li><a href="{{url_for('doctor_see_patient_history',doctor_id=doctor.id,patient_id=treatment.patient.id)}}" >{{treatment.patient.full_name}}</a></li>
+    {% endfor %}
+    </ul>
+
+    <a href="{{ url_for('check_availability', doctor_id=doctor.id, role='doctor') }}">
+        <button>Manage Appointments</button>
+    </a>
+
+    <a href="{{url_for('provide_availability',doctor_id=doctor.id)}}"><button>Provide Availability</button></a>
+    
+     
+
+
+
+
+        
+     
+    
+</body>
+</html>

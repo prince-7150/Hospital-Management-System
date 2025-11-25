@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <h1>Doctor plesae provide your availability!</h1>
+    <table border="1">
+        <tr>
+            <th>Date</th>
+            <th>slot1</th>
+            <th>slot2</th>
+            <th>slot3</th>
+        </tr>
+        
+        {% for day in next_7days %}
+            {% set day_str=day.strftime('%Y-%m-%d') %}
+        <tr>
+            <th>{{day_str}}</th>
+             {% for slot in ['slot1','slot2','slot3'] %}
+                {% set status=availabilities_status.get((day_str,slot),True )%}
+                <th>
+                    <form action="{{url_for('toggle_availability',doctor_id=doctor.id,date=day_str,slot=slot)}}" method="post">
+                    {% if status %}
+                    <button>Mark Unavailable</button>
+                    {% else %}
+                    <button>Mark Available</button>
+                    {% endif %}
+                </form>
+
+                </th>
+                {% endfor %}
+
+        </tr>
+        {% endfor %}
+
+</body>
+</html> 

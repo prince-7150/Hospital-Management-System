@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>All history related to that paritcular patient</h1>
+    <table border="1">
+        <tr>
+            <th>Patient Name</th>
+            <th>Date</th>
+            <th>Prescription</th>
+            <th>Diagnosis</th>
+        </tr>
+    {% for treatment in treatments %}
+
+        <tr>
+            <th>{{treatment.patient.full_name}}</th>
+            <th>{{treatment.created_at}}</th>
+            <th>{{treatment.prescription}}</th>
+            <th>{{treatment.diagnosis}}</th>
+        </tr>
+
+
+    {% endfor %}
+
+
+
+
+    </table>
+
+    
+    
+</body>
+</html>

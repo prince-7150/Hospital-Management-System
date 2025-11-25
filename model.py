@@ -24,7 +24,7 @@ class Admin(db.Model):
 
 
     id=db.Column(db.Integer, primary_key=True)
-    user_name=db.Column(db.String(100), unique=True, nullable=False )
+    user_name=db.Column(db.String(100), unique=True, nullable=False)
     password=db.Column(db.String(100), nullable=False)
     email=db.Column(db.String(50),unique=True , nullable=False)
     role_id=db.Column(db.Integer,db.ForeignKey('roles.id'),default=1)
@@ -82,13 +82,15 @@ class Appointment(db.Model):
 
     id=db.Column(db.Integer,primary_key=True)
     patient_id=db.Column(db.Integer,db.ForeignKey('patients.id'),nullable=False)
-    doctor_id=db.Column(db.Integer,db.ForeignKey('doctors.id'))
-    department_id=db.Column(db.Integer,db.ForeignKey('departments.id'),nullable=False)
-    appointment_date=db.Column(db.Date,nullable=False)
-    appointment_time=db.Column(db.Time,nullable=False)
+    doctor_id=db.Column(db.Integer,db.ForeignKey('doctors.id'),nullable=False)
+    appointment_date=db.Column(db.String,nullable=False)
+    appointment_time=db.Column(db.String,nullable=False)
     status=db.Column(db.String , nullable=False)
-    reason=db.Column(db.String)
     created_at=db.Column(db.DateTime,default=datetime.utcnow)
+
+    # relationship
+    doctor=db.relationship('Doctor', backref='appointments',lazy=True)
+    patient=db.relationship('Patient',backref='appointments',lazy=True)
 
 #table-7
 
@@ -104,6 +106,12 @@ class Treatment(db.Model):
     notes=db.Column(db.Text)
     created_at=db.Column(db.DateTime , default=datetime.utcnow)
 
+    #relationships
+
+    doctor=db.relationship('Doctor' , backref='treatments',lazy=True)
+    patient=db.relationship('Patient',backref='treatments',lazy=True)
+
+
 
 class Blocked(db.Model):
     __tablename__='blocked'
@@ -113,6 +121,16 @@ class Blocked(db.Model):
     name=db.Column(db.String, nullable=False)
     bloked_at=db.Column(db.DateTime, default=datetime.utcnow)
     
+
+class DoctorAvailability(db.Model):
+    __tablename__='docavailability'
+    id=db.Column(db.Integer,primary_key=True)
+    doctor_id=db.Column(db.Integer,db.ForeignKey('doctors.id'),nullable=False)
+    slot=db.Column(db.String,nullable=False)
+    date=db.Column(db.String,nullable=False)
+    is_available=db.Column(db.Boolean,default=False)
+    created_at=db.Column(db.DateTime,default=datetime.utcnow)
+
 
 
 

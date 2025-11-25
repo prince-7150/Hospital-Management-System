@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Your Treatment History</h1>
+
+    {% if treatments %}
+    <table border="1">
+        <tr>
+            <th>Date</th>
+            <th>Doctor Name</th>
+            <th>Prescription</th>
+            <th>Diagnosis</th>
+        </tr>
+
+        {% for treatment in treatments %}
+        <tr>
+            <td>{{treatment.created_at}}</td>
+            <td>{{treatment.doctor.full_name}}</td>
+            <td>{{treatment.prescription}}</td>
+            <td>{{treatment.diagnosis}}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    {% endif %}
+    
+
+    
+</body>
+</html>

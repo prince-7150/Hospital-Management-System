@@ -1,8 +1,8 @@
 from flask import Flask, render_template, request ,redirect , session,flash,url_for
-from model import db, Role, Doctor,Patient, Appointment,Admin,Department, Treatment,Blocked
+from model import db, Role, Doctor,Patient, Appointment,Admin,Department, Treatment,Blocked,DoctorAvailability
 from flask_migrate import Migrate
 
-from datetime import datetime
+from datetime import datetime,timedelta 
 
 
 
@@ -21,7 +21,7 @@ db.init_app(app) #You are telling SQLAlchemy (db) —
 migrate=Migrate(app,db) #“Hey Migrate, here’s my app and its database
                         # — now manage all table updates automatically!”
 
-patient_list = {"prince@gmail.com":1234 , 'anijesh@gmail.com':2345}
+
 
 
 
@@ -136,6 +136,7 @@ def doctor_login():
                 session['password']=form_password
                 session['name']=check_doctor.full_name
                 session['f_rid']=check_doctor.role_id
+                session['doctor_id']=check_doctor.id
                 return redirect(url_for('dashboard'))
 
             else:
@@ -200,21 +201,33 @@ def patient_signup():
 def dashboard():
     jinjaemail=session.get("email")
     role=session.get("f_rid")
+
+    if role:
+        role=int(role)
     
     if role==1:
+        appointments=Appointment.query.all()
         doctor_count=Doctor.query.count()
         patient_count=Patient.query.count()
         appointment_count=Appointment.query.count()
         
 
-        return render_template("admin/dashboard.html", doctor_count=doctor_count,patient_count=patient_count,appointment_count=appointment_count)
+        return render_template("admin/dashboard.html", doctor_count=doctor_count,patient_count=patient_count,appointment_count=appointment_count,appointments=appointments)
 
     elif role==2 :
-        return render_template("doctor/dashboard.html" , name=session['name'])
+        doctor=Doctor.query.filter_by(id=session['doctor_id']).first()
+        appointments=Appointment.query.filter_by(doctor_id=session['doctor_id']).all()
+        unique_patient_name={appointment.patient.full_name for appointment in appointments}
+        treatments=Treatment.query.filter_by(doctor_id=session.get('doctor_id')).all()
+
+        return render_template("doctor/dashboard.html" , name=session['name'],doctor=doctor,appointments=appointments,unique_name=unique_patient_name,treatments=treatments)
 
     elif role==3 :
         departments=Department.query.all()
-        return render_template ("patient/dashboard.html", name=session['name'],departments=departments)
+        doctors=Doctor.query.filter_by(is_active=True)
+        appointments=Appointment.query.filter_by(patient_id=session['patient_id'])
+
+        return render_template ("patient/dashboard.html", name=session['name'],departments=departments ,doctors=doctors,appointments=appointments )
 
 
 
@@ -344,40 +357,44 @@ def create_roles():
 
 @app.route("/edit_doctor/<argid>", methods=['GET','POST'])
 def edit_doctor(argid):
-    if request.method=='GET':
-        doctor=Doctor.query.filter_by(id=argid).first()
-        if not doctor:
-            flash("Dcotor does not esixt")
-            return redirect(url_for('dashboard'))
-
-        else:
-
-            return render_template('admin/edit_doctor.html',doctor=doctor)
-
+    if session['f_rid']!=1 and session['f_rid']!=2 :
+        flash("You can't edit this profile")
+        return redirect(url_for('doctor_profile' , argid=argid))
     else:
-        form_password=request.form.get('password')
-        form_department=request.form.get('department')
-        form_name=request.form.get('full_name')
-        form_email=request.form.get('email')
-        form_phone=request.form.get('phone')
-        
-        check_doctor=Doctor.query.filter_by(id=argid).first()
+        if request.method=='GET':
+            doctor=Doctor.query.filter_by(id=argid).first()
+            if not doctor:
+                flash("Dcotor does not esixt")
+                return redirect(url_for('dashboard'))
 
-        if not check_doctor :
-            flash('Doctor does not Exist')
-            return redirect(url_for('dashboard'))
+            else:
+
+                return render_template('admin/edit_doctor.html',doctor=doctor)
 
         else:
-            check_doctor.password=form_password
-            check_doctor.department=form_department
-            check_doctor.full_name=form_name
-            check_doctor.email=form_email
-            check_doctor.phone=form_phone
+            form_password=request.form.get('password')
+            form_department=request.form.get('department')
+            form_name=request.form.get('full_name')
+            form_email=request.form.get('email')
+            form_phone=request.form.get('phone')
             
+            check_doctor=Doctor.query.filter_by(id=argid).first()
 
-            db.session.commit()
-            flash('Doctor details updated')
-            return redirect(url_for('dashboard'))
+            if not check_doctor :
+                flash('Doctor does not Exist')
+                return redirect(url_for('dashboard'))
+
+            else:
+                check_doctor.password=form_password
+                check_doctor.department=form_department
+                check_doctor.full_name=form_name
+                check_doctor.email=form_email
+                check_doctor.phone=form_phone
+                
+
+                db.session.commit()
+                flash('Doctor details updated')
+                return redirect(url_for('dashboard'))
 
 
 @app.route('/edit_patient' , methods=['GET','POST'])
@@ -450,9 +467,8 @@ def search_docpat():
         # Search doctor by name, email, or phone
         doctor = Doctor.query.filter(
             (Doctor.full_name.ilike(f"%{query}%")) |
-            (Doctor.email.ilike(f"%{query}%")) |
-            (Doctor.phone.ilike(f"%{query}%"))
-        ).first()
+            (Doctor.department.ilike(f"%{query}"))
+        ).first()  
 
 
         if doctor:
@@ -467,7 +483,7 @@ def search_docpat():
         patient = Patient.query.filter(
             (Patient.full_name.ilike(f"%{query}%")) |
             (Patient.email.ilike(f"%{query}%")) |
-            (Patient.phone.ilike(f"%{query}%"))
+            (Patient.id.ilike(f"%{query}%"))
             ).first()
 
         if patient:
@@ -493,12 +509,15 @@ def doctor_logout():
 @app.route('/doctor_profile/<argid>', methods=['GET'])
 def doctor_profile(argid):
     doctor=Doctor.query.filter_by(id=argid).first()
-    if doctor:
-        return render_template('admin/doctor_profile.html',doctor=doctor)
-
-    else:
+    if not doctor:
         flash('Dcotor not found')
         return redirect(url_for('dashboard'))
+
+    
+    return render_template('admin/doctor_profile.html',doctor=doctor)
+
+    
+        
 
 
 @app.route('/patient_profile/<argid>',methods=['GET'])
@@ -515,6 +534,12 @@ def patient_profile(argid):
 @app.route('/block_doctor/<argid>', methods=['POST'])
 def block_doctor(argid):
     doctor=Doctor.query.filter_by(id=argid).first()
+
+    if session['f_rid']!=1:
+        flash('only Admin can block doctor')
+        return redirect(url_for('doctor_profile',argid=argid))
+
+
     
     if doctor.is_active:
         doctor.is_active=False
@@ -550,7 +575,357 @@ def block_patient(argid):
 
 
 
+@app.route('/appointment/<int:doctor_id>/<string:date>/<string:slot>', methods=['GET','POST'])
+def appointment(doctor_id,date,slot):
+    appointment=Appointment.query.filter_by(doctor_id=doctor_id , appointment_date=date, appointment_time=slot).first()
+    
+    if session.get('f_rid')==2:
+        flash("You are a doctor and you can't book appointment")
+        return redirect(url_for('dashboard'))
+    
+    if appointment:
+        flash('this slot is not empty, please try different slot')
+        return redirect(url_for('dashboard'))
+
+    
+    else:
+        patient=Patient.query.filter_by(id=session['patient_id']).first()
+        new_appointment=Appointment(
+            patient_id=patient.id,
+            doctor_id=doctor_id,
+            appointment_date=date,
+            appointment_time=slot,
+            status='booked'
+
+        )
+        db.session.add(new_appointment)
+        db.session.commit()
+        flash('you booked your appointment successfully')
+        return redirect(url_for('dashboard'))
+
+
+@app.route('/cancel_appointment/<int:doctor_id>/<string:date>/<string:time>',methods=['POST'])
+def cancel_appointment(doctor_id , date , time):
+
+    role_id=session.get('f_rid')
+    if role_id==3:
+        appointment=Appointment.query.filter_by(
+        patient_id=session.get('patient_id'),
+        doctor_id=doctor_id,
+        appointment_date=date,
+        appointment_time=time
+    ).first()
+
+    elif role_id==2:
+        appointment=Appointment.query.filter_by(
+        doctor_id=doctor_id,
+        appointment_date=date,
+        appointment_time=time
+    ).first()
+
+    else:
+        flash('invalid role')
+        return redirect(url_for('dashboard'))
+
+    if not appointment:
+        flash("Appointment not found")
+        return redirect(url_for('dashboard'))
+
+    db.session.delete(appointment)
+
+    availability=DoctorAvailability.query.filter_by(doctor_id=doctor_id, date=date, slot=time).first()
+
+    if role_id==2:
+        if availability:
+            availability.is_available=False
+
+        else:
+            availability=DoctorAvailability(
+                doctor_id=doctor_id,
+                date=date,
+                slot=time,
+                is_available=False
+            )
+
+            db.session.add(availability)
+
+
+        flash('Appointment cancel successfully , slot is unavailable')
+
+    flash('Appointment cancel successfully')
+
+    db.session.commit()
+
+    return redirect(url_for('dashboard'))
+
+
+
+    
+
+
+    
+
+
      
+
+     
+
+    
+
+    
+
+     
+
+
+    db.session.commit()
+
+    flash("Your appointment is successfully deleted")
+    return redirect(url_for('dashboard'))
+
+
+@app.route('/check_availability/<int:doctor_id>/',methods=['GET','POST'])
+def check_availability(doctor_id):
+    if "doctor_id" not in session:
+        flash('you are not loged in')
+        return redirect(url_for('doctor_login'))
+
+    doctor=Doctor.query.filter_by(id=doctor_id).first()
+
+    availabilities = DoctorAvailability.query.filter_by(doctor_id=doctor_id).all()
+    availability_status = {}
+    for a in availabilities:
+        availability_status[(a.date, a.slot)] = a.is_available
+
+
+
+    today=datetime.today().date()
+    next_7days=[today + timedelta(days=i) for i in range(7)]
+    booked_appointments=Appointment.query.filter_by(doctor_id=doctor_id).all()
+
+    booked_slots={}
+    for app in booked_appointments:
+        day_str=app.appointment_date
+        if day_str not in booked_slots:
+            booked_slots[day_str]=[]
+        booked_slots[day_str].append(app.appointment_time)
+
+
+    return render_template('doctor/availability.html',doctor=doctor , next_7days=next_7days,booked_slots=booked_slots , availability_status=availability_status)
+
+    
+     
+@app.route('/provide_availability/<int:doctor_id>/',methods=['GET','POST'])
+def provide_availability(doctor_id):
+    if session.get('f_rid')!=2:
+        flash('you are not loged in')
+        return redirect(url_for('doctor_login'))
+
+    doctor=Doctor.query.filter_by(id=doctor_id).first()
+
+    today=datetime.today().date()
+    next_7days=[]
+    for i in range(7):
+        next_7days.append(today+timedelta(days=i))
+
+    availabilities=DoctorAvailability.query.filter_by(doctor_id=doctor_id).all()
+    availabilities_status={}
+
+    for a in availabilities:
+        key=(a.date,a.slot)
+        value=a.is_available
+        availabilities_status[key]=value
+
+
+
+
+
+    if request.method=='GET':
+        return render_template('doctor/provide_availability.html',next_7days=next_7days ,availabilities_status=availabilities_status ,doctor=doctor)
+
+
+@app.route('/toggle_availability/<int:doctor_id>/<string:date>/<string:slot>' ,methods=['POST'])
+def toggle_availability(doctor_id,date,slot):
+    availability=DoctorAvailability.query.filter_by(
+        doctor_id=doctor_id,
+        date=date,
+        slot=slot
+    ).first()
+
+    if not availability:
+        availability=DoctorAvailability(
+            doctor_id=doctor_id,
+            slot=slot,
+            date=date,
+            is_available=True
+        )
+
+        db.session.add(availability)
+    
+    else:
+        availability.is_available=not availability.is_available
+
+    db.session.commit()
+    flash('Availability updated')
+    return redirect(url_for('provide_availability',doctor_id=doctor_id))
+
+
+@app.route('/mark_as_completed/<int:appointment_id>' , methods=['POST'])
+def mark_as_completed(appointment_id):
+    if session.get('f_rid')!=2:
+        flash('You are not a doctor')
+        return redirect(url_for('dashboard'))
+
+    appointment=Appointment.query.filter_by(id=appointment_id).first()
+    if not appointment:
+        flash('Appointment not fount')
+        return redirect(url_for('dashboard'))
+
+    appointment.status='completed'
+
+
+    # fetch the related doctor and slot 
+    doctor_id=appointment.doctor_id
+    date=appointment.appointment_date
+    slot=appointment.appointment_time
+
+
+    availability=DoctorAvailability.query.filter_by(
+        doctor_id=doctor_id,
+        date=date,
+        slot=slot
+    ).first()
+
+    if availability:
+        availability.is_available=False
+
+    else:
+        new_availability=DoctorAvailability(
+            doctor_id=doctor_id,
+            slot=slot,
+            date=date,
+            is_available=False
+        )
+        db.session.add(new_availability)
+
+    db.session.commit()
+    flash('You have changed the status as completed as well the slot is unavailable')
+    return redirect(url_for('dashboard'))
+
+
+
+@app.route('/pd_update/<int:patient_id>/<int:doctor_id>/<int:appointment_id>', methods=['POST'])
+
+def pd_update(patient_id,doctor_id,appointment_id):
+    if session.get('f_rid')!=2:
+        flash('You can not add this , you are not a doctor')
+        return redirect(url_for('dashboard'))
+
+    treatment=Treatment.query.filter_by(patient_id=patient_id,doctor_id=doctor_id,appointment_id=appointment_id).first()
+
+    if treatment:
+        treatment.prescription=request.form.get('prescription')
+        treatment.diagnosis=request.form.get('diagnosis')
+
+    else:
+        new_treatment=Treatment(
+            appointment_id=appointment_id,
+            patient_id=patient_id,
+            doctor_id=doctor_id,
+            prescription=request.form.get('prescription'),
+            diagnosis=request.form.get('diagnosis')
+
+        )
+
+        db.session.add(new_treatment)
+
+    db.session.commit()
+
+    flash('Your patient treatment updated successfully')
+    return redirect(url_for('dashboard'))
+
+@app.route('/patient_history/<int:patient_id>', methods=['GET'])
+def patient_history(patient_id):
+    if session.get('patient_id')!=patient_id:
+        flash('you are not that patient')
+        return redirect(url_for('dashboard')) 
+
+    treatments=Treatment.query.filter_by(patient_id=patient_id).all()
+
+
+
+
+
+    return render_template('patient/history.html',treatments=treatments)
+
+
+# doctor can also be able to see all their past patients history with treatment and diagnosis
+
+@app.route('/doctor_see_patient_history/<int:doctor_id>/<int:patient_id>', methods=['GET'])
+def doctor_see_patient_history(doctor_id,patient_id):
+    if session.get('doctor_id')!=doctor_id:
+        flash('you are not that doctor')
+        return redirect(url_for('dashboard'))
+
+    treatments=Treatment.query.filter_by(doctor_id=doctor_id,patient_id=patient_id).all()
+     
+     
+
+    return render_template('doctor/patient_history.html',treatments=treatments)
+
+
+
+
+# patient can also search for doctor by their name or specialization
+
+@app.route('/search_doctor', methods=['POST'])
+def search_doctor():
+    if session.get('f_rid')!=3:
+        flash('only patient can search for doctor')
+        return redirect(url_for('dashboard'))
+
+    query=request.form.get('query').strip()
+
+    doctor=Doctor.query.filter(
+        (Doctor.full_name.ilike(f"%{query}%"))|
+        (Doctor.department.ilike(f"%{query}%"))
+    ).first()
+
+
+    if doctor:
+        return redirect(url_for('doctor_profile',argid=doctor.id))
+
+    else:
+        flash('No matching doctor fount')
+        return redirect(url_for('dashboard'))
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+    
+    
+
+    
+
+    
+
+
+    
+
+        
+
+
+
+    
 
 
 
