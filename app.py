@@ -681,7 +681,7 @@ def cancel_appointment(doctor_id , date , time):
 
         flash('Appointment cancel successfully , slot is unavailable')
 
-    flash('Appointment cancel successfully')
+    flash('Appointment cancel successfully!')
 
     db.session.commit()
 
