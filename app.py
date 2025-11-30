@@ -874,7 +874,7 @@ def pd_update(patient_id,doctor_id,appointment_id):
 
     db.session.commit()
 
-    flash('Your patient treatment updated successfully')
+    flash('doctor Your patient treatment updated successfully ' )
     return redirect(url_for('dashboard'))
 
 @app.route('/patient_history/<int:patient_id>', methods=['GET'])
