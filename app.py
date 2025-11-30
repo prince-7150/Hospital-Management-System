@@ -563,7 +563,7 @@ def block_doctor(argid):
         )
         db.session.add(new_block_doctor)
        
-        flash("Doctor blocked successfully",'success')
+        flash("Doctor blocked successfully!",'success')
 
     # for unblock 
 
