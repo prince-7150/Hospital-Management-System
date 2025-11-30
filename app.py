@@ -842,7 +842,7 @@ def mark_as_completed(appointment_id):
         db.session.add(new_availability)
 
     db.session.commit()
-    flash('You have changed the status as completed as well the slot is unavailable')
+    flash('You have changed the status as completed as well the slot is become  unavailable')
     return redirect(url_for('dashboard'))
 
 
