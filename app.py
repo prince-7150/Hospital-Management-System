@@ -514,7 +514,7 @@ def search_docpat():
 @app.route('/admin_logout', methods=['GET'])
 def doctor_logout():
     session.clear()
-    flash('Logout Successfully' ,'success')
+    flash('Logout Successfully!' ,'success')
     return redirect(url_for('home_page'))
 
 
