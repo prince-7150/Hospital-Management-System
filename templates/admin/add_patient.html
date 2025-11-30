@@ -3,10 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Add Patient</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='add_patient.css')}}">
 </head>
 <body>
-    <h1>Add Your  Patients</h1>
+    {% extends "base.html" %}
+    {% block content %}
+    
+     <main>
+        
+     
+    <div>
+        <h1>Add  Patients</h1>
     <form action="/add_patient" method="post">
         <label>
             full_name: <input type="text" placeholder="full name" name="full_name">
@@ -37,8 +45,17 @@
         </label>
         <br><br>
          
-        <button>Submit</button>
+        <button>Add</button>
     </form>
     
+
+    </div>
+    <br><br>
+
+    <a href="{{url_for('dashboard')}}"><button>Go to Dashboard</button></a>
+
+</main>
+
+    {% endblock %}
 </body>
 </html>

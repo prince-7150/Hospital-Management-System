@@ -2,12 +2,26 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="widtd=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='patient_history.css')}}">
 </head>
 <body>
+    {% extends "base.html" %}
+    {% block content %}
+
+    {% with messages=get_flashed_messages(with_categories=true)%}
+        {% if messages %}
+        <ul>
+            {% for message in messages %}
+                <li><div class="flashed_messages">{{message}}</div></li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    {% endwith %}
+
     <h1>All history related to that paritcular patient</h1>
-    <table border="1">
+    <table>
         <tr>
             <th>Patient Name</th>
             <th>Date</th>
@@ -17,10 +31,10 @@
     {% for treatment in treatments %}
 
         <tr>
-            <th>{{treatment.patient.full_name}}</th>
-            <th>{{treatment.created_at}}</th>
-            <th>{{treatment.prescription}}</th>
-            <th>{{treatment.diagnosis}}</th>
+            <td>{{treatment.patient.full_name}}</td>
+            <td>{{treatment.created_at}}</td>
+            <td>{{treatment.prescription}}</td>
+            <td>{{treatment.diagnosis}}</td>
         </tr>
 
 
@@ -32,6 +46,8 @@
     </table>
 
     
+    {% endblock %}
     
+
 </body>
 </html>

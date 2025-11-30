@@ -1,17 +1,58 @@
-.loginpage{
-    background-color: darkcyan;
-    height: 400px;
-    width: 500px;
-    box-shadow: 2px 2px 10px black;
-    transition: 1s;
-}
-.loginpage:hover{
-    box-shadow: 8px 8px 8px black;
+main{
+    background-color: #90bce8;
+    display: grid;
+    place-items: center;
+
 }
 
-body{
-    height: 100vh;
+div{
+    background-color: white;
+    height: 450px;
+    width: 400px;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
+    border-radius: 15px;
+    margin-top: auto;
+
+}
+
+label{
+    display: block;
+    margin-bottom: 20px;
+    font-size: 25px;
+}
+
+input{
+    width: 90%;
+    padding: 14px 14px;
+    font-size: 16px;
+    border-radius: 10px;
+    margin-top: 5px;
+
+}
+
+button{
+    padding: 10px 40px;
+    background-color: #007bff;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    color: white;
+}
+
+.flashed_messages{
+    height: 20px;
+    width: 600px;
+    border: 1px solid black;
+    border-radius: 10px;
+    background-color: #595d60;
+    transition: 40ms;
+    padding: 11px 42px;
+    color: rgb(10, 10, 10);
+    margin: 10px;
+
+}
+
+#homepage{
+    margin-top: 20px;
 }

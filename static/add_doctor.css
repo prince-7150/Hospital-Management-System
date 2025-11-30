@@ -1,0 +1,67 @@
+ 
+div{
+    background-color: white;
+    height: 600px;
+    width: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 15px;
+    margin-top: auto;
+
+}
+
+main{
+    display: grid;
+    place-items: center;
+
+}
+
+button{
+    padding: 10px 100px;
+    background-color: #007bff;
+    border: 1px solid transparent;
+    color: white;
+    border-radius: 6px;
+    margin-left: 65px;
+    font-size: 20px;
+    margin-bottom: 50px;
+}
+button:hover{
+    border: 1px solid black;
+    border-radius: 30px;
+    background-color: #436c98;
+    transition: 40ms;
+    padding: 9px 99jpx;
+    
+}
+
+ 
+
+.flashed_messages{
+    height: 20px;
+    width: 600px;
+    border: 1px solid black;
+    border-radius: 10px;
+    background-color: #595d60;
+    transition: 40ms;
+    padding: 11px 42px;
+    color: rgb(10, 10, 10);
+    margin: 10px;
+
+} 
+
+input{
+    padding: 10px 10px;
+    font-size: 20px;
+    border-radius: 5px;
+}
+
+label{
+    display: block;
+    margin-bottom: 20px;
+    font-size: 25px;
+}
+
+
+

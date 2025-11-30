@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='base.css')}}">
+</head>
+<body>
+    <header>
+        <h1>
+          Hospital Management System
+        </h1>
+    </header>
+
+    {% block content %}
+    {% endblock %}
+    
+
+    <footer>
+        <p>© 2025 Hospital Management System. All rights reserved.</p>
+      </footer>
+</body>
+</html>

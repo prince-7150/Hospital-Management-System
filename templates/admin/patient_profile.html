@@ -4,32 +4,54 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='patient_profile.css')}}">
+
 </head>
 <body>
-    {% with messages=get_flashed_messages(with_categories=True)%}
+    {% extends "base.html" %}
+    {% block content %}
+
+    <main>
+
+
+    {% with messages=get_flashed_messages(with_categories=true)%}
         {% if messages %}
         <ul>
             {% for message in messages %}
-                <li>{{message}}</li>
+                <li><div class="flashed_messages">{{message}}</div></li>
             {% endfor %}
         </ul>
         {% endif %}
     {% endwith %}
-    <h1>{{patient.full_name}}'s profile</h1>
-    <h3>Name:{{patient.full_name}}</h3>
-    <h3>id:{{patient.id}}</h3>
-    <h3>Disease:{{patient.disease}}</h3>
-    <h3>password:{{patient.password}}</h3>
-    <h3>gender:{{patient.gender}}</h3>
-    <h3>email:{{patient.email}}</h3>
-    <h3>phone:{{patient.phone}}</h3>
-    <h3>Status:{{patient.is_active}}</h3>
-    <h3>Date of Joining:{{patient.created_at}}</h3>
-    <h3>role_id:{{patient.role_id}}</h3>
+    <div>
+        <h1>{{patient.full_name}}'s profile</h1>
+    <p>Name:{{patient.full_name}}</p>
+    <p>id:{{patient.id}}</p>
+    <p>Disease:{{patient.disease}}</p>
+    <p>password:{{patient.password}}</p>
+    <p>gender:{{patient.gender}}</p>
+    <p>email:{{patient.email}}</p>
+    <p>phone:{{patient.phone}}</p>
+    <p>Status:{{patient.is_active}}</p>
+    <p>Date of Joining:{{patient.created_at}}</p>
+    <p>role_id:{{patient.role_id}}</p>
     <a href="{{url_for('edit_patient',argid=patient.id)}}"><button>Edit</button></a>
     <form action="{{url_for('block_patient',argid=patient.id)}}", method='post'>
-        <button>block</button>
-    </form>
+        {% if patient.is_active %}
+            <button>Block</button>
+        {% else %}
+            <button>Unblock</button>
+        {% endif %}
+    </form>      
+    
+
+    </div>
+
+    <a href="{{url_for('dashboard')}}"><button>Go to Dashboard</button></a>
+
+</main>
+
+    {% endblock %}
     
 </body>
 </html>

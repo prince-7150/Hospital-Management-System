@@ -1,3 +1,90 @@
-.outerdiv{
-    background-color: ;
+
+
+
+
+main{
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    display: grid;
+    justify-items: center;
+    align-items: start;
+    min-height: auto;
+    background-color: #90bce8;
+    color: #343a40;
+    margin: 0;
+    padding: 0;
 }
+body{
+    margin: 0;
+    background-color:#90bce8 ;
+    padding: 0px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+
+}
+
+.patient{
+   
+    height: 150px;
+    margin-bottom: 20px;
+    margin-top: 50px;
+    
+}
+.patient h3 ,  .doctor h3  {
+    margin: 0;
+}
+
+.doctor{
+    margin-top:20px;
+    height:150;
+     
+    margin-left: 70px;
+}
+
+ 
+
+button{
+    padding: 10px 20px;
+    margin-right: 10px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    
+}
+
+.login{
+    background-color: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+.login:hover{
+    background-color: #0056b3;
+    box-shadow: 0 2px 5px rgba(0, 123, 255, 0.5);
+}
+
+.signup{
+    background-color: #f8f9fa;
+    color: #6c757d;
+    border-color: #ced4da;
+
+}
+
+.signup:hover{
+    background-color:#e2e6ea ;
+    color:#495057 ;
+    border-color: #adb5bd;
+}
+
+.flashed_messages{
+    height: 20px;
+    width: 600px;
+    border: 1px solid black;
+    border-radius: 10px;
+    background-color: #595d60;
+    transition: 40ms;
+    padding: 11px 42px;
+    color: rgb(10, 10, 10);
+    margin: 10px;
+
+}
+

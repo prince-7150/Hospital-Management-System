@@ -3,29 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=, initial-scale=1.0">
-    <title>Document</title>
+    <title>Doctor Login Page</title>
     <link rel="stylesheet" href="/static/doctor_login.css">
 </head>
 <body>
-    {% with messages=get_flashed_messages(with_categories=True)%}
+
+    {% extends "base.html" %}
+    {% block content %}
+
+    <main>
+     
+
+    {% with messages=get_flashed_messages(with_categories=true)%}
         {% if messages %}
         <ul>
             {% for message in messages %}
-                <li>{{message}}</li>
+                <li><div class="flashed_messages">{{message}}</div></li>
             {% endfor %}
         </ul>
         {% endif %}
     {% endwith %}
-    <div class="loginpage">
-        <h1>welcome to the doctor login page</h1>
+    
+    <div >
+        <h1>  Doctor Login Page</h1>
         <form action="{{url_for('doctor_login')}}" method="post">
             <label  >
                 email:
+                <br>
                 <input type="email" placeholder="email" name="email">
             </label>
             <br>
             <label>
                 password:
+                <br>
                 <input type="paassword" placeholder="password" name="password">
             </label>
             <br><br>
@@ -34,6 +44,15 @@
         </form>
 
     </div>
+
+    <a href="{{url_for('home_page')}}"><button id="homepage">Go to Homepage</button></a>
+
+
+
+
+</main>
     
+    {% endblock %}
+     
 </body>
 </html>

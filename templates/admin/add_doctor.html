@@ -4,41 +4,64 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="{{url_for('static' ,filename='add_doctor.css')}}">
 </head>
 <body>
-    {% with messages=get_flashed_messages()%}
-        {% if messages %}
-            <ul>
-                {% for message in messages %}
-                    <li>{{message}}</li>
-                {% endfor %}
-            </ul>
-        {% endif %}
 
-    {% endwith %}
-    <h1>Add Doctor</h1> 
+    <main>
+
+    
+    {% extends "base.html" %}
+    {% block content %}
+     
+      {% with messages=get_flashed_messages(with_categories=true)%}
+      {% if messages %}
+      <ul>
+          {% for message in messages %}
+              <li><div class="flashed_messages">{{message}}</div></li>
+          {% endfor %}
+      </ul>
+      {% endif %}
+  {% endwith %}
+    
+
+    <div>
+        <h1>Add Doctor</h1> 
     <form action="/add_doctor" method="POST">
         <label>
             doctor_name: <input type="text" placeholder="full name" name="name">
         </label>
+        <br>
 
         <label>
             password: <input type="password" placeholder="password" name="password">
         </label>
+        <br>
         <label>
             email: <input type="email" placeholder="email" name="email">
         </label>
+        <br>
         <label>
             phone: <input type="text" placeholder="mobile no" name="phone">
         </label>
+        <br>
         <label>
             specialization: <input type="text" placeholder="specialization" name="specialization">
         </label>
+        <br>
 
         <button>Add</button>
         
     </form>
     
+
+    </div>
+    <br><br>
+
+    <a href="{{url_for('dashboard')}}"><button>Go to Dashboard</button></a>
+
+</main>
     
+    {% endblock %}
 </body>
 </html>

@@ -1,0 +1,57 @@
+main{
+    background-color: #90bce8;
+    display: grid;
+    place-items: center;
+}
+table{
+    width: 50%;
+    border-collapse: collapse;
+    font-family: 'Segoe UI', sans-serif;
+     
+}
+
+th{
+    text-align: left;
+    padding: 20px 15px;
+    color: rgb(134, 58, 58);
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid #eee;
+    background-color: white;
+
+}
+
+td{
+    padding: 20px 15px;
+    color: #333;
+    font-size: 15px;
+    border-bottom: 1px solid #f0f0f0;
+     
+
+}
+
+tr:nth-child(even){
+    background-color: #e0dedeec;
+    
+}
+
+tr:nth-child(odd){
+    background-color: white;
+}
+
+.flashed_messages{
+    height: 20px;
+    width: 600px;
+    border: 1px solid black;
+    border-radius: 10px;
+    background-color: #595d60;
+    transition: 40ms;
+    padding: 11px 42px;
+    color: rgb(10, 10, 10);
+    margin: 10px;
+
+}
+
+ 

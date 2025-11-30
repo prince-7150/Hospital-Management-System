@@ -4,34 +4,55 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Doctor Profile</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='doctor_profile.css')}}">
 </head>
 <body>
-    {% with messages=get_flashed_messages(with_categories=True)%}
+    {% extends "base.html" %}
+    {% block content %}
+
+    <main>
+
+   
+     
+    {% with messages=get_flashed_messages(with_categories=true)%}
         {% if messages %}
         <ul>
             {% for message in messages %}
-                <li>{{message}}</li>
+                <li><div class="flashed_messages">{{message}}</div></li>
             {% endfor %}
         </ul>
         {% endif %}
     {% endwith %}
-    <h1>{{doctor.full_name}}'s Profile</h1>
-     <h3>Name:{{doctor.full_name}}</h3>
-     <h3>id:{{doctor.id}}</h3>
-     <h3>password:{{doctor.password}}</h3>
-     <h3>department:{{doctor.department}}</h3>
-     <h3>email:{{doctor.email}}</h3>
-     <h3>phone:{{doctor.phone}}</h3>
-     <h3>Status:{{doctor.is_active}}</h3>
-     <h3>Date of Joining:{{doctor.created_at}}</h3>
-     <h3>role_id:{{doctor.role_id}}</h3>
+   
+    <div>
+        <h1>{{doctor.full_name}}'s Profile</h1>
+     <p>Name:{{doctor.full_name}}</p>
+     <p>id:{{doctor.id}}</p>
+     <p>password:{{doctor.password}}</p>
+     <p>department:{{doctor.department}}</p>
+     <p>email:{{doctor.email}}</p>
+     <p>phone:{{doctor.phone}}</p>
+     <p>Status:{{doctor.is_active}}</p>
+     <p>Date of Joining:{{doctor.created_at}}</p>
+     <p>role_id:{{doctor.role_id}}</p>
 
 
      
      <a href="{{url_for('edit_doctor',argid=doctor.id)}}"><button>Edit</button></a>
-     <br><br>
-     <form action="{{url_for('block_doctor',argid=doctor.id)}}" method="get">
-        <button>Block</button></a>
-     </form>
+      
+     <form action="{{url_for('block_doctor',argid=doctor.id)}}", method='post'>
+        {% if doctor.is_active %}
+            <button>Block</button>
+        {% else %}
+            <button>Unblock</button>
+        {% endif %}
+    </form>     
+
+    </div>
+    <a href="{{url_for('dashboard')}}"><button>Go to Dashboard</button></a>
+
+</main>
+    
+    {% endblock %}
 </body>
 </html>

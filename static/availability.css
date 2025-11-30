@@ -1,0 +1,161 @@
+main{
+    background-color: #90bce8;
+    display: grid;
+    place-items: center;
+}
+
+b{
+    font-size: 25px;
+}
+
+input{
+    padding: 5px 5px;
+    font-size: 16px;
+    border-radius: 10px;
+
+}
+
+button{
+    padding: 10px 40px;
+    background-color:rgb(118, 102, 212);
+    border: 1px solid transparent;
+    border-radius: 15px;
+    color: white;
+    margin: 10px;
+}
+button:hover{
+    padding: 9px 39px;
+    background-color:rgb(87, 60, 239);
+    border: 1px solid transparent;
+    border-radius: 11px;
+    color: white;
+    transition:20ms;
+
+}
+
+select{
+    padding: 5px 5px;
+    font-size: 16px;
+    border-radius: 10px;
+
+}
+
+table{
+    width: 50%;
+    border-collapse: collapse;
+    font-family: 'Segoe UI', sans-serif;
+     
+}
+
+th{
+    text-align: left;
+    padding: 20px 15px;
+    color: rgb(134, 58, 58);
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid #eee;
+    background-color: white;
+
+}
+
+td{
+    padding: 20px 15px;
+    color: #333;
+    font-size: 15px;
+    border-bottom: 1px solid #f0f0f0;
+     
+
+}
+
+tr:nth-child(even){
+    background-color: #e0dedeec;
+    
+}
+
+tr:nth-child(odd){
+    background-color: white;
+}
+
+
+ 
+
+ 
+
+.bigger_div{
+    height: 95%;
+    width: 90%;
+    background-color: #90bce8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    
+}
+
+.doctor_count{
+    display: inline-block ;
+    height: 100px;
+    width: 250px;
+    background-color: rgb(134, 58, 58);
+    display: flex;
+    align-items: center;
+    border-radius: 5px;
+    margin: 15px;
+    color: white;
+    padding-left: 5px;
+    font-size: 25px;
+
+
+}
+.patient_count{
+    display: inline-block ;
+    height: 100px;
+    width: 250px;
+    background-color: rgb(134, 58, 58);
+    display: flex;
+    align-items: center;
+    border-radius: 5px;
+    margin: 15px;
+    color: white;
+    padding-left: 5px;
+    font-size: 25px;
+
+
+}
+.total_count{
+    display: inline-block ;
+    height: 100px;
+    width: 250px;
+    background-color:rgb(134, 58, 58);
+    display: flex;
+    align-items: center;
+    border-radius: 5px;
+    margin: 15px;
+    color: white;
+    padding-left: 5px;
+    font-size: 25px;
+
+
+}
+
+.count{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    
+}
+ 
+.flashed_messages{
+    height: 20px;
+    width: 600px;
+    border: 1px solid black;
+    border-radius: 10px;
+    background-color: #595d60;
+    transition: 40ms;
+    padding: 11px 42px;
+    color: rgb(10, 10, 10);
+    margin: 10px;
+
+}

@@ -4,56 +4,98 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='admin_dashboard.css')}}">
 </head>
 <body>
+
+{% extends "base.html" %}
+{% block content %}
+     
+<main>
+
+
+      {% with messages=get_flashed_messages(with_categories=true)%}
+      {% if messages %}
+      <ul>
+          {% for message in messages %}
+              <li><div class="flashed_messages">{{message}}</div></li>
+          {% endfor %}
+      </ul>
+      {% endif %}
+  {% endwith %}
+    
+
+    <div class="bigger_div">
     <h1>Welcome Admin , Take Your Control !</h1>
+    <form action="{{url_for('search_docpat')}}" method="post">
+        <b>Search For Patients or Doctors: </b>
+        <select name="categories" id="categories">
+            <option value="doctor">Doctor</option>
+            <option value="patient">Patient</option>
+        </select>
+        <input type="search" placeholder="search" name="query">
+        <button>Search</button>
+    </form>
 
-    {% with messages=get_flashed_messages()%}
-        {% if messages %}
-            <ul>
-                {% for message in messages %}
-                    <li>{{message}}</li>
+    <hr>
+
+         
+        <div class="count">
+            <div class="doctor_count" >Total Number of Doctors = {{doctor_count}}</div>
+            <div class="patient_count">Total Number of Patient = {{patient_count}}</div>
+            <div class="total_count">Total Number of Appointment = {{appointment_count}}</div>
+        </div>
+
+
+        <hr>
+    
+        <div class="div2">
+            <h2>All upcoming and past Appointments</h2>
+
+            <table>
+                <tr>
+                    <th>Patient Name</th>
+                    <th>Doctor Name</th>
+                    <th>Date</th>
+                    <th>Slot</th>
+                </tr>
+                {% for appointment in appointments %}
+                <tr>
+                    <td>{{appointment.patient.full_name}}</td>
+                    <td>{{appointment.doctor.full_name}}</td>
+                    <td>{{appointment.appointment_date}}</td>
+                    <td>{{appointment.appointment_time}}</td>
+                </tr>
+
                 {% endfor %}
-            </ul>
-        {% endif %}
 
-    {% endwith %}
-    <div>
-        <form action="{{url_for('search_docpat')}}" method="post">
-            Search For Patients or Doctors: 
-            <select name="categories" id="categories">
-                <option value="doctor">Doctor</option>
-                <option value="patient">Patient</option>
-            </select>
-            <input type="search" placeholder="search" name="query">
-            <button>Search</button>
-        </form>
-    </div>
-    <div>
-        <div>Total Number of Doctors = {{doctor_count}}</div>
-        <div>Total Number of Patient = {{patient_count}}</div>
-        <div>Total Number of Appointment = {{appointment_count}}</div>
-    </div>
-
-    <div>
-        <h2>All upcoming and past Appointments</h2>
-        <ul>
-            {% for appointment in appointments %}
-            <li>the patient {{appointment.patient.full_name}} is appoint to the doctor {{appointment.doctor.full_name}} on {{appointment.appointment_date}} in  {{appointment.appointment_time}}</li>
-            {% endfor %}
-        </ul>
+                
+            </table>
+             
+        </div>
+        <hr>
+    
+        <div class="div3">
+            <a href="/add_doctor" method="post">
+                <button>Add Doctor</button>
+            </a>
+            <a href="/add_patient" method="post">
+                <button>Add Patient</button>
+            </a>
+        
+            <a href="{{url_for('home_page')}}" >
+                <button>Logout</button>
+            </a>
+            
+    
+        </div>
 
     </div>
-    <a href="/add_doctor" method="post">
-        <button>Add Doctor</button>
-    </a>
-    <a href="/add_patient" method="post">
-        <button>Add Patient</button>
-    </a>
 
-    <a href="{{url_for('admin_login')}}" >
-        <button>Logout</button>
-    </a>
+</main>
+
+    {% endblock %}
+    
     
 </body>
 </html>

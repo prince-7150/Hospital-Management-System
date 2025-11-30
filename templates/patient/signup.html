@@ -3,50 +3,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Patient Signup Page</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='patient_signup.css')}}">
 </head>
 <body>
-    <h1>fill this detail for signup !</h1>
+
+   {% extends "base.html" %}
+    {% block content %}
+    
+  <main>
+   <div>
+      <h1>Patient Signup</h1>
     <form action="{{url_for('patient_signup')}}" method="post">
         <label>
             email:
             <input type="email" placeholder="email" name="email" required>
          </label>
+         <br>
 
          <label  >
             password:
             <input type="password" placeholder="password" name="password" required>
          </label>
+         <br>
 
          <label  >
             disease:
             <input type="text" placeholder="disesase" name="disease" >
 
          </label>
+         <br>
          <label  >
             phone:
             <input type="text" placeholder="MobileNo" name="phone">
 
          </label>
+         <br>
          <label  >
             dob:
             <input type="date" placeholder="dob" name="dob">
 
          </label>
+         <br>
          <label  >
             gender:
             <input type="text" placeholder="gender" name="gender" >
 
          </label>
+         <br>
          <label  >
             fullname:
             <input type="text" placeholder="fullname" name="fullname" >
 
          </label>
+         <br>
 
          <button>submit</button>
 
     </form>
+
+   </div>
+
+   <a href="{{url_for('home_page')}}"><button id="homepage">Go to Homepage</button></a>
+
+</main>
+
+   {% endblock %}
+     
+    
      
     
 </body>

@@ -4,11 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='provide_availability.css')}}">
 </head>
 <body>
+     
+    {% extends "base.html" %}
+    {% block content %}
+
+    <main>
+
+    {% with messages=get_flashed_messages(with_categories=true)%}
+        {% if messages %}
+        <ul>
+            {% for message in messages %}
+                <li><div class="flashed_messages">{{message}}</div></li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    {% endwith %}
 
     <h1>Doctor plesae provide your availability!</h1>
-    <table border="1">
+    <table>
         <tr>
             <th>Date</th>
             <th>slot1</th>
@@ -19,10 +35,10 @@
         {% for day in next_7days %}
             {% set day_str=day.strftime('%Y-%m-%d') %}
         <tr>
-            <th>{{day_str}}</th>
+            <td>{{day_str}}</td>
              {% for slot in ['slot1','slot2','slot3'] %}
                 {% set status=availabilities_status.get((day_str,slot),True )%}
-                <th>
+                <td>
                     <form action="{{url_for('toggle_availability',doctor_id=doctor.id,date=day_str,slot=slot)}}" method="post">
                     {% if status %}
                     <button>Mark Unavailable</button>
@@ -31,11 +47,20 @@
                     {% endif %}
                 </form>
 
-                </th>
+                </td>
                 {% endfor %}
 
         </tr>
         {% endfor %}
+        <br><br>
+
+    </table>
+        <a href="{{url_for('dashboard')}}"><button id="dashboard">Go to Dashboard</button></a>
+
+    </main>
+
+        {% endblock %}
+     
 
 </body>
 </html> 

@@ -4,13 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Patient Dashboard</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='patient_dashboard.css')}}">
 </head>
 <body>
-    {% with messages=get_flashed_messages(with_categories=True)%}
+
+    {% extends "base.html" %}
+    {% block content %}
+
+    <main>
+
+    
+     
+
+    {% with messages=get_flashed_messages(with_categories=true)%}
         {% if messages %}
         <ul>
             {% for message in messages %}
-                <li>{{message}}</li>
+                <li><div class="flashed_messages">{{message}}</div></li>
             {% endfor %}
         </ul>
         {% endif %}
@@ -19,15 +29,21 @@
     <h1>Patient Dashboard</h1>
     <h1>hii {{name}} , this is Your dashboard!</h1>
 
+    <hr>
+
     
     <!-- patient can search for doctor by name or specialization -->
 
     <form action="{{url_for('search_doctor')}}" method="post">
         <label>
+
+            Search For Doctors:
             <input type="text" placeholder="Search by name or specialization" name="query">
         </label>
         <button>Search</button>
     </form>
+
+    <hr>
 
     <h2>Depatments</h2>
     {% if departments %}
@@ -38,12 +54,14 @@
     </ul>
     {% endif %}
 
+    <hr>
+
     <h2>Active  Doctors List</h2>
     {%if doctors %}
     <ul>
         {% for doctor in doctors %}
             <li>
-                 <a href="{{url_for('doctor_profile',argid=doctor.id)}}">{{doctor.full_name}}</a>-{{doctor.department}}<a href="{{url_for('check_availability',doctor_id=doctor.id)}}">
+                 <a style="text-decoration: none;" href="{{url_for('doctor_profile',argid=doctor.id)}}">{{doctor.full_name}}</a>-{{doctor.department}}<a href="{{url_for('check_availability',doctor_id=doctor.id)}}">
                 <button>Check Availability</button></a>
             </li>
         {% endfor %}
@@ -51,22 +69,45 @@
     </ul>
     {% endif %}
 
+    <hr>
+
+    
+    
+
     <h2>All Upcoming Appointments</h2>
+    <table> 
     {% if appointments %}
-    <ul>
+        <tr>
+            <th>Doctor Name</th>
+            <th>Date</th>
+            <th>Slot</th>
+        </tr>
         {% for appointment in appointments %}
-        <li>Your appoinntment with {{appointment.doctor.full_name}} on {{appointment.appointment_date}} in {{appointment.appointment_time}}</li>
+        <tr>
+            <td>{{appointment.doctor.full_name}}</td>
+            <td>{{appointment.appointment_date}} </td>
+            <td>{{appointment.appointment_time}}</td>
+        </tr>
         {% endfor %}
-    </ul>
+    </table>
+     
     {% endif %}
 
 
 
-
+<div class="buttons">
         
-    <form action="{{url_for('edit_patient')}}" method="get">
+    <form action="{{url_for('edit_patient')}}" method="get" class="buttons">
         <button>Edit Profile</button>
     </form>
-    <a href="{{url_for('patient_history',patient_id=session['patient_id'])}} ">Treatment History</a>
+    <a href="{{url_for('patient_history',patient_id=session['patient_id'])}} "><button>Treatment History</button></a>
+    <a href="{{url_for('home_page')}}"><button>Logout</button></a>
+
+</div>
+
+ </main>
+
+    {% endblock %}
+     
 </body>
 </html>

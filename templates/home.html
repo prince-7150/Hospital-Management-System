@@ -7,58 +7,71 @@
     <link rel="stylesheet" href="{{url_for('static', filename='home.css')}}" />
   </head>
   <body>
-    <header>
+
+    {% extends "base.html" %}
+
+  {% block content %}
+     
+
+  {% with messages=get_flashed_messages(with_categories=true)%}
+  {% if messages %}
+  <ul>
+      {% for message in messages %}
+          <li><div class="flashed_messages">{{message}}</div></li>
+      {% endfor %}
+  </ul>
+  {% endif %}
+{% endwith %}
+     
+
+    <main> 
       <div class="outerdiv">
-        <h1>
-          Hospital Management System
-          <a href="{{url_for('admin_login')}}">
-            <button>Admin Login</button>
-          </a>
-        </h1>
-      </div>
-    </header>
-
-    <main>
-
         
-      <div class="innerdiv">
-        <h1>Welcome to Hospital Management System</h1>
-        <p>
-          Book appointments, track your health, and manage treatment easily.
-        </p>
+        <div class="innerdiv">
+          <h1>Welcome to Hospital Management System
+            <a href="{{url_for('admin_login')}}">
+              <button class="login">Admin Login</button>
+            </a>
+          </h1>
+          <p>
+          <b>Book appointments, track your health, and manage treatment easily.</b>
+          </p>
+        </div>
       </div>
+     
 
-
-      <div>
+      <div class="patient">
         <h3>For Pateints</h3>
         <p>
-          Book appoitments,view your traetment history and manage your profile
+           Book appoitments,view your traetment history and manage your profile
         </p>
         <a href="{{url_for('patient_login')}}">
-          <button class="button">Pateint Login</button>
+          <button class="login">Pateint Login</button>
         </a>
         <a href="{{url_for('patient_signup')}}">
-          <button class="button">Patient Signup</button>
+          <button class="signup">Patient Signup</button>
         </a>
       </div>
 
+     
 
-      <div>
+
+      <div class="doctor">
         <h3>For Doctors</h3>
         <p>
           view assigned appointments, update patient treatment, and manage your
           schedule
         </p>
         <a href="{{url_for('doctor_login')}}">
-          <button class="button">Doctor Login</button>
+          <button class="login">Doctor Login</button>
         </a>
       </div>
 
 
     </main>
 
-    <footer>
-      <p>© 2025 Hospital Management System. All rights reserved.</p>
-    </footer>
+    {% endblock %}
+
+     
   </body>
 </html>

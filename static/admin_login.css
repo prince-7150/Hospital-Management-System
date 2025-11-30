@@ -1,0 +1,75 @@
+ 
+main{
+    background-color: #90bce8;
+    justify-items: center;
+    align-items: start;
+    min-height: auto;
+}
+
+ 
+
+body{
+    background-color: #90bce8;
+    margin: 0px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+
+div{
+    background-color:white;
+    height:450px ;
+    width:400px ;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 15px;
+    margin-top: auto;
+    
+}
+
+
+
+ 
+
+label{
+    display: block;
+    margin-bottom:20px;
+    font-size: 25px;
+     
+}
+
+button{
+    padding: 10px 40px;
+    background-color: #007bff;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    color:white ;
+}
+
+input{
+    width: 100%;
+    padding: 14px 14px;
+    font-size: 16px;
+    border-radius: 10px;
+}
+
+.flashed_messages{
+    height: 20px;
+    width: 600px;
+    border: 1px solid black;
+    border-radius: 10px;
+    background-color: #595d60;
+    transition: 40ms;
+    padding: 11px 42px;
+    color: rgb(10, 10, 10);
+    margin: 10px;
+
+}
+
+#homepage{
+    margin-left: 650px;
+    margin-top: 30px;
+
+}

@@ -86,7 +86,11 @@ def patient_login():
         #check if patient exist
         check_patient=Patient.query.filter_by(email=form_email).first()
         if check_patient:
-            if check_patient.password==form_password:
+            if check_patient.is_active==False:
+                flash('you are blocked')
+                return redirect(url_for('home_page'))
+            
+            if check_patient.password==form_password  :
                 print("Login Successful going to dashboard")
                 flash("Login Successful")
                 session['email']=form_email
@@ -127,8 +131,14 @@ def doctor_login():
         form_password=request.form.get('password')
 
         check_doctor=Doctor.query.filter_by(email=form_email).first()
+
         
         if check_doctor:
+
+            if check_doctor.is_active==False:
+                flash('You are blocked , you can not login')
+                return redirect(url_for('home_page'))
+        
             if check_doctor.password==form_password:
                 print("doctor exist")
                 flash("login successful")
@@ -140,13 +150,16 @@ def doctor_login():
                 return redirect(url_for('dashboard'))
 
             else:
-                flash("Incorrect password")
+                flash("Incorrect password",'error')
                 return redirect(url_for('doctor_login'))
 
 
+
+
         else:
-            flash("Doctor does not exist") 
-            return redirect(url_for('doctor_login'))      
+            flash("Doctor does not exist",'error') 
+            return redirect(url_for('doctor_login'))
+                  
 
 
 # Patient signup route
@@ -467,7 +480,7 @@ def search_docpat():
         # Search doctor by name, email, or phone
         doctor = Doctor.query.filter(
             (Doctor.full_name.ilike(f"%{query}%")) |
-            (Doctor.department.ilike(f"%{query}"))
+            (Doctor.department.ilike(f"%{query}%"))
         ).first()  
 
 
@@ -498,11 +511,11 @@ def search_docpat():
     # If not doctor, search patient
     
 
-@app.route('/doctor_logout', methods=['GET'])
+@app.route('/admin_logout', methods=['GET'])
 def doctor_logout():
     session.clear()
     flash('Logout Successfully' ,'success')
-    return redirect(url_for('admin_login'))
+    return redirect(url_for('home_page'))
 
 
 
@@ -539,7 +552,7 @@ def block_doctor(argid):
         flash('only Admin can block doctor')
         return redirect(url_for('doctor_profile',argid=argid))
 
-
+    #For Block
     
     if doctor.is_active:
         doctor.is_active=False
@@ -549,10 +562,20 @@ def block_doctor(argid):
             name=doctor.full_name
         )
         db.session.add(new_block_doctor)
-        db.session.commit()
+       
         flash("Doctor blocked successfully",'success')
+
+    # for unblock 
+
     else:
-        flash('Doctor is already blocked')
+        doctor.is_active=True
+        blocked_entry=Blocked.query.filter_by(phone=doctor.phone).first()
+        if blocked_entry:
+            db.session.delete(blocked_entry)
+
+        flash("Doctor unblocked successfully",'success')
+
+    db.session.commit()
     return redirect(url_for('doctor_profile',argid=doctor.id))
 
 @app.route('/block_patient/<argid>', methods=['POST'])
@@ -567,29 +590,35 @@ def block_patient(argid):
             name=patient.full_name
         )
         db.session.add(new_block_patient)
-        db.session.commit()
         flash("Patient blocked successfully",'success')
     else:
-        flash('Patient is already blocked')
+        patient.is_active=True
+        blocked_entry=Blocked.query.filter_by(phone=patient.phone).first()
+        if blocked_entry:
+            db.session.delete(blocked_entry)
+
+        flash("Patient unblocked successfully")
+
+    db.session.commit()
     return redirect(url_for('patient_profile',argid=patient.id))
 
 
 
 @app.route('/appointment/<int:doctor_id>/<string:date>/<string:slot>', methods=['GET','POST'])
 def appointment(doctor_id,date,slot):
-    appointment=Appointment.query.filter_by(doctor_id=doctor_id , appointment_date=date, appointment_time=slot).first()
+    appointment=Appointment.query.filter_by(appointment_date=date, appointment_time=slot).first()
     
     if session.get('f_rid')==2:
         flash("You are a doctor and you can't book appointment")
         return redirect(url_for('dashboard'))
     
     if appointment:
-        flash('this slot is not empty, please try different slot')
+        flash('you have already booked a appointment at this time')
         return redirect(url_for('dashboard'))
 
     
     else:
-        patient=Patient.query.filter_by(id=session['patient_id']).first()
+        patient=Patient.query.filter_by(id=session['patient_id']).first() 
         new_appointment=Appointment(
             patient_id=patient.id,
             doctor_id=doctor_id,
@@ -685,34 +714,39 @@ def cancel_appointment(doctor_id , date , time):
 
 @app.route('/check_availability/<int:doctor_id>/',methods=['GET','POST'])
 def check_availability(doctor_id):
-    if "doctor_id" not in session:
-        flash('you are not loged in')
-        return redirect(url_for('doctor_login'))
+    # if "doctor_id" not in session:
+    #     flash('you are not loged in')
+    #     return redirect(url_for('doctor_login'))
 
-    doctor=Doctor.query.filter_by(id=doctor_id).first()
+    if session.get('f_rid')==2 or session.get('f_rid')==3:
+         
 
-    availabilities = DoctorAvailability.query.filter_by(doctor_id=doctor_id).all()
-    availability_status = {}
-    for a in availabilities:
-        availability_status[(a.date, a.slot)] = a.is_available
+        doctor=Doctor.query.filter_by(id=doctor_id).first()
 
-
-
-    today=datetime.today().date()
-    next_7days=[today + timedelta(days=i) for i in range(7)]
-    booked_appointments=Appointment.query.filter_by(doctor_id=doctor_id).all()
-
-    booked_slots={}
-    for app in booked_appointments:
-        day_str=app.appointment_date
-        if day_str not in booked_slots:
-            booked_slots[day_str]=[]
-        booked_slots[day_str].append(app.appointment_time)
+        availabilities = DoctorAvailability.query.filter_by(doctor_id=doctor_id).all()
+        availability_status = {}
+        for a in availabilities:
+            availability_status[(a.date, a.slot)] = a.is_available
 
 
-    return render_template('doctor/availability.html',doctor=doctor , next_7days=next_7days,booked_slots=booked_slots , availability_status=availability_status)
 
-    
+        today=datetime.today().date()
+        next_7days=[today + timedelta(days=i) for i in range(7)]
+        booked_appointments=Appointment.query.filter_by(doctor_id=doctor_id).all()
+
+        booked_slots={}
+        for app in booked_appointments:
+            day_str=app.appointment_date
+            if day_str not in booked_slots:
+                booked_slots[day_str]=[]
+            booked_slots[day_str].append(app.appointment_time)
+
+
+        return render_template('doctor/availability.html',doctor=doctor , next_7days=next_7days,booked_slots=booked_slots , availability_status=availability_status)
+
+    else:
+        flash('You can not check')
+        return redirect(url_for('home_page'))
      
 @app.route('/provide_availability/<int:doctor_id>/',methods=['GET','POST'])
 def provide_availability(doctor_id):

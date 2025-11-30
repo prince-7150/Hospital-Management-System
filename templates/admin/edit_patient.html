@@ -4,9 +4,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='edit_patient.css')}}">
 </head>
 <body> 
-    <h1>Edit Patient Details</h1>
+
+    {% extends "base.html" %}
+    {% block content %}
+     
+
+      {% with messages=get_flashed_messages(with_categories=true)%}
+        {% if messages %}
+        <ul>
+            {% for message in messages %}
+                <li><div class="flashed_messages">{{message}}</div></li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    {% endwith %}
+
+    <div>
+        <h1>Edit Patient Details</h1>
     <form action="{{url_for('edit_patient',argid=patient.id)}}" method="post">
         <label>
             email: <input type="email" placeholder="email" name="email" value="{{patient.email}}" required>
@@ -27,7 +44,13 @@
 
         <button>Update</button>
     </form>
+
+    </div>
+    <br><br>
+
+    <a href="{{url_for('dashboard')}}"><button id="dashboard">Go to Dashboard</button></a>
     
+    {% endblock %}
 
     
 </body>

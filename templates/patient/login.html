@@ -3,26 +3,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Patient Login Page</title>
     <link rel="stylesheet" href="/static/patient_login.css">
 
 </head>
 <body>
+
+    {% extends "base.html" %}
+    {% block content %}
+
+    <main>
+
+   
+     
+    {% with messages=get_flashed_messages(with_categories=true)%}
+        {% if messages %}
+        <ul>
+            {% for message in messages %}
+                <li><div class="flashed_messages">{{message}}</div></li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    {% endwith %}
+    
     <div class="div">
-        <h1>welcome to the patient login page</h1>
+        <h1> Patient Login </h1>
         <form action="/patient_login" method="POST">
             <label  >
                 email:
                 <input type="email" placeholder="email" name="email">
             </label>
+            <br>
             <label  >
                 password:
                 <input type="password" placeholder="password" name="password">
             </label>
+            <br>
             <button>Login</button>
         </form>
 
     </div>
+
+    <br><br>
+
+    <a href="{{url_for('home_page')}}"><button>Go to Homepage</button></a>
+
+</main>
+
+    {% endblock %}
+    
     
 </body>
 </html>
